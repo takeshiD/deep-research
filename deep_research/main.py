@@ -5,7 +5,7 @@ from textwrap import dedent
 from agno.agent import Agent
 from agno.models.openai import OpenAIChat
 from agno.tools.tavily import TavilyTools
-from agno.workflow.v2 import Step, Workflow, StepOutput, workflow
+from agno.workflow.v2 import Step, StepOutput, Workflow
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -121,12 +121,11 @@ workflow = Workflow(
     name="Deep Research",
     steps=[
         Step(name="TaskDecompose", agent=research_leadagent),
-        Step(name="TaskDecompose", agent=research_leadagent),
     ]
 )
 
 if __name__ == "__main__":
     research_leadagent.print_response(
         "Lua Language Serverの抱えている問題を調査して",
-        strea=True,
+        stream=True,
     )
