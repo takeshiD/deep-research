@@ -1,0 +1,68 @@
+[project]
+name = "deep-research"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "agno>=1.7.7",
+    "openai>=1.98.0",
+    "python-dotenv>=1.1.1",
+    "tavily-python>=0.7.10",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 140
+indent-width = 4
+fix = true
+include = ["deep_research", "tests"]
+exclude = [".venv"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+docstring-code-line-length = 140
+
+[tool.ruff.lint]
+select = [
+    "ASYNC",
+    "ANN",
+    "ARG",
+    "B",
+    "C4",
+    "C90",
+    "D",
+    "E",
+    "F",
+    "FLY",
+    "I",
+    "N",
+    "UP",
+    "S",
+    "SIM",
+    "PTH",
+    "RET",
+    "G",
+    "YTT",
+    "TID",
+    "PLE",
+    "PLC",
+    "W",
+]
+ignore = ["D400", "D415"]
+unfixable = []
+extend-fixable = []
+
+[tool.ruff.lint.mccabe]
+max-complexity = 20
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+include = ["deep_research", "tests"]
+exclude = ["**/__pycache__", ".venv"]
